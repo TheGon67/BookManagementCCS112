@@ -55,7 +55,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <h1>Add Book</h1>
-    <a class="btn btn-secondary" href="/books/list.php">&larr; Back to list</a>
+    <a class="btn btn-secondary" href="<?= BASE_URL ?>/books/list.php">&larr; Back to list</a>
 </div>
 
 <?php if ($errors): ?>
@@ -64,7 +64,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 <?php endif; ?>
 
-<form method="post" action="/books/add.php" class="card form book-form">
+<form method="post" action="<?= BASE_URL ?>/books/add.php" class="card form book-form">
     <?= csrf_field() ?>
 
     <div class="form-group">
@@ -120,7 +120,7 @@ require_once __DIR__ . '/../includes/header.php';
 
     <div class="form-actions">
         <button type="submit" class="btn btn-primary">Save Book</button>
-        <a class="btn btn-secondary" href="/books/list.php">Cancel</a>
+        <a class="btn btn-secondary" href="<?= BASE_URL ?>/books/list.php">Cancel</a>
     </div>
 </form>
 
