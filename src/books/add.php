@@ -58,6 +58,12 @@ require_once __DIR__ . '/../includes/header.php';
     <a class="btn btn-secondary" href="/books/list.php">&larr; Back to list</a>
 </div>
 
+<?php if ($errors): ?>
+    <div class="alert alert-error" role="alert">
+        <?= isset($errors['form']) ? e($errors['form']) : 'Please fix the highlighted fields and try again.' ?>
+    </div>
+<?php endif; ?>
+
 <form method="post" action="/books/add.php" class="card form book-form">
     <?= csrf_field() ?>
 
