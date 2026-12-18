@@ -26,6 +26,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$errors) {
+    try {
+        $stmt = $pdo->prepare(
+            'INSERT INTO books (title, author, isbn, category_id, year_published, quantity)
+             VALUES (:title, :author, :isbn, :category_id, :year_published, :quantity)'
+        );
+        $stmt->execute([
+            ':title'          => $old['title'],
+            ':author'         => $old['author'],
+            ':isbn'           => $old['isbn'],
+            ':category_id'    => (int) $old['category_id'],
+            ':year_published' => (int) $old['year_published'],
+            ':quantity'       => (int) $old['quantity'],
+        ]);
+        set_flash('success', 'Book "' . $old['title'] . '" was added successfully.');
+        redirect('/books/list.php');
+    } catch (PDOException $ex) {
+        if ($ex->getCode() === '23000') { // duplicate ISBN (UNIQUE key)
+            $errors['isbn'] = 'A book with this ISBN already exists.';
+        } else {
+            $errors['form'] = 'Could not save the book. Please try again.';
+        }
+    }
+}
+
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
