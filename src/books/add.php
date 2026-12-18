@@ -18,6 +18,14 @@ $old = [
 
 $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name ASC')->fetchAll();
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_valid()) {
+        $errors['form'] = 'Your session expired. Please submit the form again.';
+    } else {
+        [$errors, $old] = validate_book($pdo, $_POST);
+    }
+}
+
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
