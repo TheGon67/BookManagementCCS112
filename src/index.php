@@ -15,7 +15,7 @@ $recent = $pdo->query(
 )->fetchAll();
 require_once __DIR__ . '/includes/header.php';
 ?>
-<h1>Welcome to the Book Management System</h1>
+<h1>Welcome to the Library Book Management System</h1>
 <p class="muted">Keep track of every book in the library: add, search, update and remove records.</p>
 <div class="stats">
  <div class="card stat">
