@@ -1,0 +1,12 @@
+# Secrets - never commit the real .env
+.env
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temp files
+*.log
+*.tmp
